@@ -1,4 +1,0 @@
-2021-12-09 23:03:37 CRITICAL Response variable standardized with mapping none, scale=9856 and offset=0
-2021-12-09 23:03:37 CRITICAL Starting parameter estimation with MAP for 10160 observations.
-2021-12-09 23:03:37 CRITICAL Input matrix 0 has dimension (80, 1)
-2021-12-09 23:03:37 CRITICAL Input matrix 1 has dimension (127, 5)

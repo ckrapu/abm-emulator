@@ -28,3 +28,4 @@ python/old/2021-12-27-debugging-numerical-issues-eigensystem-space-time-emulator
 python/old/2021-12-01-prototyping-cli.ipynb
 old/normalizing_flows_overview.ipynb
 data/.DS_Store
+.venv-emulator/**

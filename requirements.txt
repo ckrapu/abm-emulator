@@ -1,9 +1,12 @@
 arviz==0.14.0
 fire
 gpy
+ipykernel
 matplotlib
 mesa
 numpy==1.20.3
 pymc3
+scikit-learn
 scipy
+seaborn
 tqdm

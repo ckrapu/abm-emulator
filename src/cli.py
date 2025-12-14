@@ -2,7 +2,7 @@ import fire
 import json
 import logging
 import numpy as np
-
+import time
 from emulators import SpaceTimeKron
 
 
@@ -149,7 +149,7 @@ def prep_data(input_filepath, model_type, response_transform='none', split_char=
 
 def fit_model(input_filepath, output_filepath, model_type, fit_method, 
               response_transform='none', split_char='+', vi_iter=100_000, mcmc_iter=1000,
-              return_trace=False, target_accept=0.80, init='jitter+adapt_diag',white_noise=True,
+              return_trace=False, target_accept=0.90, init='jitter+adapt_diag',white_noise=True,
               return_model=False, independent=False):
     '''
     Utility for determining type of surrogate model to construct, preprocessing input/response data, 
@@ -164,8 +164,10 @@ def fit_model(input_filepath, output_filepath, model_type, fit_method,
 
     for i, Xs in enumerate(kron_Xs):
         logging.critical(f'Input matrix {i} has dimension {Xs.shape}')
-    
+    start_time = time.time()
     model = stpk.fit(kron_Xs, y, fit_method=fit_method, vi_iter=vi_iter, mcmc_iter=mcmc_iter, init=init, target_accept=target_accept, return_model=return_model)    
+    end_time = time.time()
+    logging.critical(f'Parameter estimation completed for input file {input_filepath}, model type {model_type} and fit method {fit_method} in {end_time - start_time:.1f} seconds.')
     if return_model:
         return kron_Xs, y, stpk, model
 
@@ -194,7 +196,6 @@ def fit_model(input_filepath, output_filepath, model_type, fit_method,
         return trace
 
     else:          
-        print(trace)
         with open(output_filepath, 'w') as outfile:
             json.dump(trace, outfile, cls=NumpyEncoder)
 
